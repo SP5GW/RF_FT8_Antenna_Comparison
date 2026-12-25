@@ -1,0 +1,23 @@
+# Configuration for analyze.py (FT8 antenna comparison - offline data analysis).
+
+analysis:
+  # Original WSJT-X log, read only by "analyze.py prepare".
+  # "auto" = %LOCALAPPDATA%\WSJT-X\ALL.TXT. For a named WSJT-X instance give the
+  # full path, e.g. "C:/Users/me/AppData/Local/WSJT-X - FT710/ALL.TXT".
+  all_txt_path: auto
+  data_dir: "../data"            # ANT_SW_*.TXT input and ALL_FILTERED.TXT (relative to this file)
+  report_dir: "../reports"       # report.html and CSV output (relative to this file)
+  dial_frequency_mhz: 1.840      # WSJT-X dial frequency of the band (1.840 = 160 m FT8); only decodes on it are analysed
+  weak_snr_threshold_db: -15     # Weak pair: average SNR of both decodes <= this value
+  audio_tolerance_hz: 10         # Maximum audio frequency difference within a pair
+  min_weak_pairs: 10             # Fewer weak primary pairs -> "Inconclusive"
+  per_station_sample_size: 10    # Stations shown in the report's per-station table
+  write_csv: true                # Write measurements.csv, paired_measurements.csv, per_station.csv
+
+# Antenna labels as recorded in ANT_SW.TXT (must match the collection config).
+antennas:
+  ANT1: "DBZ"
+  ANT2: "LOG"
+
+logging:
+  level: "INFO"                  # DEBUG, INFO, WARNING, ERROR or CRITICAL

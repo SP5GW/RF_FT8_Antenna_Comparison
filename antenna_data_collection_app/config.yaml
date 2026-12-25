@@ -1,0 +1,26 @@
+# Configuration for antenna_switch.py (FT8 antenna comparison data collection).
+
+measurement:
+  start_time: "22:00"            # Local start of the daily measurement window
+  stop_time: "06:00"             # Local stop (may be on the following day)
+  timezone: "Europe/Warsaw"      # Local timezone incl. daylight saving rules
+
+relay:
+  com_port: "COM8"    # Default com port for relay module COM8
+  antennas:
+    ANT1:
+      name: "DBZ"
+      relay_position: 1   # Default relay number for DBZ is 1
+    ANT2:
+      name: "LOG"
+      relay_position: 4   # Default relay number for LOG is 4
+  timing:
+    command_gap_s: 0.02         # Pause after each serial command to the relay board
+    break_before_make_s: 0.01   # Pause between "all relays OFF" and selected relay ON
+    settle_s: 0.005             # Relay settling time after ON (measured: 5 ms)
+  late_tolerance_s: 0.5         # Skip a switching deadline missed by more than this
+
+logging:
+  level: "INFO"                 # DEBUG, INFO, WARNING, ERROR or CRITICAL
+
+data_dir: "../data"             # ANT_SW_<date>.TXT files are written here (relative to this file)
